@@ -1,0 +1,33 @@
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+void solve() {
+    int n, a, b;
+    cin >> n >> a >> b;
+    
+    string s = "";
+    // 0 से लेकर n-1 तक लूप चलाकर n लंबाई की स्ट्रिंग बनाएंगे
+    for (int i = 0; i < n; i++) {
+        // (i % b) करने से इंडेक्स हमेशा 0 से b-1 के बीच घूमेगा
+        // 'a' + (i % b) करने से 'a', 'b', 'c' आदि अक्षर बारी-बारी से मिलेंगे
+        s += (char)('a' + (i % b));
+    }
+    
+    cout << s << "\n";
+}
+
+int main() {
+    // Fast I/O
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    
+    int t;
+    cin >> t;
+    while (t--) {
+        solve();
+    }
+    
+    return 0;
+}
